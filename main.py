@@ -252,7 +252,7 @@ def handle_address(message: types.Message):
         get_text("address", lang, address=config.MANZIL, phone=config.TELEFON)
     )
 
-@bot.message_handler(func=lambda m: m.text and any(k in m.text for k in ["Bog'lanish", "Контакты"]))
+@bot.message_handler(func=lambda m: m.text and any(k in m.text for k in ["Bog", "bog", "Kontakt", "kontakt"]))
 def handle_contact(message: types.Message):
     lang = database.get_user_lang(message.from_user.id)
     bot.send_message(

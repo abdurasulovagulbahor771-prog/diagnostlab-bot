@@ -58,7 +58,12 @@ def contact_inline_keyboard(phone_clean: str, tg_username: str = "", lang: str =
     kb = types.InlineKeyboardMarkup(row_width=1)
     if tg_username:
         kb.add(types.InlineKeyboardButton(get_text("btn_tg", lang), url=f"https://t.me/{tg_username.lstrip('@')}"))
-    kb.add(types.InlineKeyboardButton(get_text("btn_call", lang, phone=phone_clean), url=f"tel:{phone_clean}"))
+    else:
+        # Telegram raqam orqali to'g'ridan-to'g'ri usta bilan chat ochish
+        clean = phone_clean.replace(" ", "").replace("-", "")
+        if not clean.startswith("+"):
+            clean = "+" + clean
+        kb.add(types.InlineKeyboardButton(get_text("btn_tg", lang), url=f"https://t.me/{clean}"))
     return kb
 
 def appointment_admin_keyboard(app_id: int):

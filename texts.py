@@ -111,8 +111,9 @@ TEXTS = {
         "contact": (
             "📞 <b>Usta bilan bog'lanish:</b>\n\n"
             "👤 Usta: <b>{master}</b>\n"
-            "📱 Telefon: <b>{phone}</b>\n\n"
-            "To'g'ridan-to'g'ri qo'ng'iroq qilishingiz yoki vizov chaqirishingiz mumkin."
+            "📱 Telefon: <code>{phone}</code>\n"
+            "<i>(Raqam ustiga bossangiz nusxalanadi)</i>\n\n"
+            "Savollar bo'lsa to'g'ridan-to'g'ri qo'ng'iroq qilishingiz yoki Telegram orqali yozishingiz mumkin."
         ),
         "btn_call": "📞 Qo'ng'iroq qilish ({phone})",
         "btn_tg": "💬 Telegram orqali yozish",
@@ -278,8 +279,9 @@ TEXTS = {
         "contact": (
             "📞 <b>Контакты мастера:</b>\n\n"
             "👤 Мастер: <b>{master}</b>\n"
-            "📱 Телефон: <b>{phone}</b>\n\n"
-            "Вы можете позвонить мастеру напрямую или заказать выездную помощь."
+            "📱 Телефон: <code>{phone}</code>\n"
+            "<i>(Нажмите на номер, чтобы скопировать)</i>\n\n"
+            "Вы можете позвонить мастеру напрямую или написать в Telegram."
         ),
         "btn_call": "📞 Позвонить ({phone})",
         "btn_tg": "💬 Написать в Telegram",
