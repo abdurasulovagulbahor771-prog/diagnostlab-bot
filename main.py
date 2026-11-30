@@ -29,6 +29,22 @@ def start_health_check_server():
 # Orqa fonda portni tinglashni boshlaymiz
 threading.Thread(target=start_health_check_server, daemon=True).start()
 
+# Render uyqu rejimiga (sleep) ketib qolmasligi uchun har 10 daqiqada o'zini-o'zi uyg'otib turish
+def keep_alive_ping():
+    import time
+    import urllib.request
+    url = "https://diagnostlab-bot.onrender.com"
+    while True:
+        time.sleep(600)  # Har 10 daqiqada (600 soniya)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "KeepAliveBot/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                pass
+        except Exception as e:
+            pass
+
+threading.Thread(target=keep_alive_ping, daemon=True).start()
+
 # Logging sozlash
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
