@@ -1,4 +1,7 @@
 import logging
+import os
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 import telebot
 from telebot import types
 from datetime import datetime
@@ -7,6 +10,24 @@ import config
 import database
 import keyboards
 from texts import get_text
+
+# Render bepul Web Service uchun mini veb-server (port tinglash uchun)
+class HealthCheckHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Diagnostika 98 Telegram Bot is running!")
+
+    def log_message(self, format, *args):
+        pass  # Konsolga ortiqcha so'rov loglarini chiqarmaslik uchun
+
+def start_health_check_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(("0.0.0.0", port), HealthCheckHandler)
+    server.serve_forever()
+
+# Orqa fonda portni tinglashni boshlaymiz
+threading.Thread(target=start_health_check_server, daemon=True).start()
 
 # Logging sozlash
 logging.basicConfig(
