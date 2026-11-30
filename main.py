@@ -216,7 +216,7 @@ def handle_service_book(call: types.CallbackQuery):
 @bot.message_handler(func=lambda m: m.text and any(k in m.text for k in ["Narx", "Цен"]))
 def handle_prices(message: types.Message):
     lang = database.get_user_lang(message.from_user.id)
-    bot.send_message(message.chat.id, get_text("prices", lang))
+    bot.send_message(message.chat.id, get_text("prices", lang, phone=config.TELEFON))
 
 @bot.message_handler(func=lambda m: m.text and any(k in m.text for k in ["Ish vaqti", "Время работы"]))
 def handle_working_hours(message: types.Message):

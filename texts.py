@@ -87,14 +87,10 @@ TEXTS = {
 
         # Narxlar
         "prices": (
-            "💰 <b>Xizmatlar bo'yicha narxlar:</b>\n\n"
-            "• 💻 <b>Kompyuter diagnostikasi:</b> 50 000 so'mdan\n"
-            "• 🔋 <b>Akkumulyator va zaryadkasi tekshiruvi:</b> bepul / arzon\n"
-            "• ⚡ <b>Generator va Starter ta'miri:</b> 80 000 so'mdan\n"
-            "• 🔌 <b>Provodka va simlar ta'miri:</b> nosozlik hajmiga qarab\n"
-            "• 🚨 <b>Signalizatsiya / Android monitor o'rnatish:</b> 100 000 so'mdan\n"
-            "• 🛟 <b>Yo'lga chiqish (vizov xizmati):</b> masofaga qarab kelishiladi\n\n"
-            "<i>Eslatma: Aniq narx nosozlik ko'rib chiqilgach belgilanadi.</i>"
+            "💰 <b>Xizmatlar narxi bo'yicha:</b>\n\n"
+            "Avtomobil elektr tizimidagi nosozliklar turlicha bo'lgani sababli, aniq narxlar oldindan belgilanmagan.\n\n"
+            "Barcha xizmatlar narxi avtomobil ko'rib chiqilgach, <b>usta bilan to'g'ridan-to'g'ri o'zaro kelishiladi</b>.\n\n"
+            "📞 Savollar bo'lsa yoki narxini bilmoqchi bo'lsangiz, ustaga qo'ng'iroq qiling:\n<b>{phone}</b>"
         ),
         
         # Ish vaqti
@@ -258,14 +254,10 @@ TEXTS = {
 
         # Цены
         "prices": (
-            "💰 <b>Цены на услуги:</b>\n\n"
-            "• 💻 <b>Компьютерная диагностика:</b> от 50 000 сум\n"
-            "• 🔋 <b>Проверка АКБ и зарядки:</b> бесплатно / недорого\n"
-            "• ⚡ <b>Ремонт стартера и генератора:</b> от 80 000 сум\n"
-            "• 🔌 <b>Ремонт электропроводки:</b> в зависимости от сложности\n"
-            "• 🚨 <b>Установка сигнализации / Android:</b> от 100 000 сум\n"
-            "• 🛟 <b>Выездные услуги (Вызов):</b> по договоренности\n\n"
-            "<i>Примечание: Точная цена определяется мастером после осмотра.</i>"
+            "💰 <b>Информация о ценах на услуги:</b>\n\n"
+            "Поскольку характер неисправностей автоэлектрики индивидуален, фиксированных цен нет.\n\n"
+            "Стоимость всех работ определяется и <b>согласовывается напрямую с мастером</b> после осмотра автомобиля.\n\n"
+            "📞 Для консультации по стоимости звоните мастеру:\n<b>{phone}</b>"
         ),
         
         # Время работы
