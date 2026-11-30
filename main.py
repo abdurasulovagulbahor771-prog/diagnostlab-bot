@@ -41,6 +41,27 @@ bot = telebot.TeleBot(config.BOT_TOKEN, parse_mode="HTML")
 # Ma'lumotlar bazasini ishga tushirish
 database.init_db()
 
+# Telegram rasmiy Menyu (Menu) tugmasiga buyruqlarni o'rnatish
+def setup_bot_commands():
+    try:
+        commands_uz = [
+            types.BotCommand("start", "🚀 Asosiy menyu / Botni yangilash"),
+            types.BotCommand("lang", "🌐 Tilni o'zgartirish / Сменить язык"),
+            types.BotCommand("myid", "🆔 Mening Telegram ID raqamim")
+        ]
+        bot.set_my_commands(commands_uz)
+
+        commands_ru = [
+            types.BotCommand("start", "🚀 Главное меню / Перезапуск"),
+            types.BotCommand("lang", "🌐 Сменить язык / Tilni o'zgartirish"),
+            types.BotCommand("myid", "🆔 Мой Telegram ID")
+        ]
+        bot.set_my_commands(commands_ru, language_code="ru")
+    except Exception as e:
+        logger.error(f"Buyruqlarni o'rnatishda xatolik: {e}")
+
+setup_bot_commands()
+
 # Vaqtinchalik sessiyalar
 booking_sessions = {}
 broadcast_sessions = {}
